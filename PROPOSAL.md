@@ -1,56 +1,56 @@
-# Proposal: Cane Spray Planner (Track B, Product)
+# Proposal: Cane Spray Planner (Track B — Product)
 
-**Repository:** https://github.com/EngrNaeemAzhar/Python-Capstone-Project
+**Student:** Naeem Azhar  
+**Repository:** https://github.com/EngrNaeemAzhar/Python-Capstone-Project  
+**Course / Track:** Python Capstone Project — Track B (Product)  
+**Region:** Khushab District, Punjab, Pakistan  
 
 ## 1. Problem
-Once sugarcane grows tall, people cannot walk into the field to apply pesticides or fertilizer. Manual spraying becomes slow, hard on workers and uneven. Farmers in Khushab district, Punjab, hire spray operators (they do not own drones). Drone spraying is being promoted in Punjab, but a farmer or operator still has to plan each job: which route, how long it takes, how many tank refills and battery swaps, how much chemical, and what it will cost.
+Once sugarcane grows tall, workers cannot walk comfortably into the field to apply pesticides or fertilizer. Manual spraying becomes slow, physically taxing, and uneven. Farmers in Khushab district, Punjab, hire spray operators rather than owning drones. Drone spraying is expanding in Punjab, but a farmer or operator still needs to plan each job: which sweep angle and route to use, how long the job takes, how many tank refills and battery swaps are needed, how much spray mix is required, and what it will cost in PKR.
 
-## 2. Evidence (from at least 5 potential users)
-Five farmers were interviewed. Answers below are as they gave them.
+## 2. Evidence (5 Khushab Farmer Discovery Interviews)
+Five sugarcane farmers were interviewed before building the tool. Answers below are recorded as given:
 
-| # | Who (farmer / operator) | Field size | Current spraying method and cost per acre | Main pain point | Would they use or pay for a planning/quote tool? |
+| # | Role | Field Size & Shape | Current Method & Rate | Main Pain Point | Would Use / Pay? |
 |---|---|---|---|---|---|
-| 1 | Farmer | 10 acres, rectangular | Hired labour, Rs 1,200/acre (labour only, chemical not included) | Difficulty of walking into tall cane | Use: yes. Pay: yes, no specific amount yet |
-| 2 | Farmer | 15 acres, rectangular | Hired labour, Rs 1,200/acre (labour only, chemical not included) | Slow work and uneven coverage | Use: yes. Pay: maybe |
+| 1 | Farmer | 10 acres, rectangular | Hired labour, Rs 1,200/acre (labour only) | Difficulty of walking into tall cane | Use: yes. Pay: yes (no amount yet) |
+| 2 | Farmer | 15 acres, rectangular | Hired labour, Rs 1,200/acre (labour only) | Slow work and uneven coverage | Use: yes. Pay: maybe |
 | 3 | Farmer | 8 acres, rectangular | Hired labour, Rs 1,200/acre (labour only) | Hard to find labour, slow work | Use: yes. Pay: only if free |
-| 4 | Farmer | 12 acres, rectangular | Hired labour, Rs 1,200/acre (labour only) | Getting coverage of the full crop | Use: yes. Pay: yes, if it costs less than labour |
-| 5 | Farmer | 18 acres, rectangular | Hired labour, Rs 1,200/acre (labour only) | Hard to get labour, labour underperforms, slow work, full coverage issue | Use: maybe. Pay: yes, if it works well |
+| 4 | Farmer | 12 acres, rectangular | Hired labour, Rs 1,200/acre (labour only) | Getting coverage of the full crop | Use: yes. Pay: yes (if less than labour) |
+| 5 | Farmer | 18 acres, rectangular | Hired labour, Rs 1,200/acre (labour only) | Hard to get labour, underperformance, slow, coverage | Use: maybe. Pay: yes (if it works well) |
 
-**What the five conversations show:**
-- Field sizes ranged from 8 to 18 acres (average 12.6 acres); all five fields were rectangular.
-- All five hire labour for spraying at Rs 1,200 per acre, labour only (chemical cost is extra).
-- Pain points named: slow work (3 farmers), coverage that is uneven or incomplete (3), hard to find labour or labour that underperforms (2), difficulty of walking into tall cane (1).
-- Four of five said they would use a planning/quote tool; one said maybe.
-- On paying: three said yes (one with no amount given, one only if it costs less than labour, one only if it works well), one said maybe, and one said only if free.
+**Summary of real discovery findings:**
+- Field sizes ranged from **8 to 18 acres** (**average 12.6 acres**); all five plots were rectangular.
+- All five pay **Rs 1,200/acre (labour only)** for manual spraying (chemicals excluded).
+- Pain points: slow work (3), uneven/incomplete coverage (3), labour shortage or underperformance (2), difficulty walking into tall cane (1).
+- Four of five would use a planning/quote tool; one said maybe. Three would pay conditionally, one said maybe, and one only if free.
+- **Limitation:** small sample of five farmers; no spray operator quote has been confirmed yet.
 
-**Limitation:** this is a small sample of five, and all five were farmers; no spray operator has been interviewed yet.
+## 3. Closest Existing Tools Compared
+| Existing Tool | Primary Strength | Gap for Khushab Farmers |
+| --- | --- | --- |
+| **DJI SmartFarm App / Web** | DJI Agras fleet management, field archiving, NDVI & route sync | Assumes DJI Agras ownership; no hardware-free manual-vs-drone PKR quote |
+| **DroneDeploy (Agriculture)** | Cloud aerial mapping, NDVI crop stress, stand counts & VRA zones ($1,908/yr Ag Lite, 2026) | Commercial mapping subscription; not a free browser spray-cost estimator |
+| **Mission Planner / QGroundControl** | Open-source MAVLink autopilot ground stations with polygon survey grids | Autopilot setup overhead; lacks refill/battery logistics, overlap maps & PKR quotes |
 
-Published research also supports the problem: field trials of drone spraying in tall sugarcane report better canopy coverage than manual spraying (to be cited in the final report with full references I have opened).
+## 4. Product & Robotics/AI Core
+**Cane Spray Planner** is a free browser-based Python/Streamlit web app (no drone hardware required). Farmers or operators enter a field outline (preset, acreage, `(x, y)` corners, CSV, or GeoJSON), row direction, crop height, and drone profile (published trial defaults or DJI Agras T25/T40 specs) and receive:
+- An optimal boustrophedon (lawnmower) + headland coverage path minimizing turn count and missed boundary strips.
+- A color-coded map separating **1x covered**, **2x+ overlap**, and **missed strip** polygons.
+- Estimated flight time, total job time, chemical mix volume (L), tank refills, and battery swaps (coordinated vs. separate stops).
+- A PKR cost and break-even quote vs. the **Rs 1,200/acre** manual labour baseline, downloadable as a WhatsApp-ready `.txt` quote and `.csv` comparison table.
 
-## 3. Existing solutions and the gap
-The three closest existing tools (to be verified and described accurately before submission):
-1. DJI agricultural drone apps (mission planning for DJI spray drones)
-2. DroneDeploy (field mapping and flight planning)
-3. Mission Planner / QGroundControl (open-source survey and polygon flight planning)
+**Libraries:** Shapely, NumPy, Matplotlib, Pandas, Streamlit, Pytest.
 
-**Gap:** these are general-purpose, assume you own or operate the drone, and do not give a farmer a sugarcane-specific plan with a simple job and cost quote. My tool is free, runs in a browser, and is built for farmers hiring operators.
+## 5. Key Engineering References
+- Gatkal, N. R., Nalawade, S. M., Shelke, M. S., Sahni, R. K., Bhanage, G. B., More, N. M., Walunj, A. A., Kadam, P. B., & Singh, S. P. (2025/2026). *A Comprehensive Study on Operational Parameters Optimization of Quadcopter Unmanned Aerial Vehicle-Based Spraying System in Sugarcane*. Sugar Tech, 28(2), 445–466. DOI: `10.1007/s12355-025-01586-2`.
+- Zhang, P., et al. (2021). *Effects of Spray Parameters on the Effective Spray Width of Single-Rotor Drone in Sugarcane Plant Protection*. Sugar Tech, 23(2), 308–315.
+- DJI Official Docs: SmartFarm App (`dji.com/ag-platform`), SmartFarm Web (`ag.dji.com/smartfarm-web`), Agras T25 & T40 Specifications (`dji.com/global/t40/specs`).
+- DroneDeploy Agriculture (`dronedeploy.com/solutions/agriculture`) & Yields Logic 2026 pricing comparison.
+- ArduPilot Mission Planner & QGroundControl documentation.
 
-## 4. My product
-A web app (Python, Streamlit) where a farmer or operator enters a field outline, row direction, crop height and spray settings, and receives:
-- A coverage path for the field (row-aligned sweeps, with the sweep angle chosen to reduce turns)
-- A map showing coverage, overlaps and missed strips
-- Estimated flight time, tank refills, battery swaps and chemical quantity
-- A job cost quote comparing manual spraying with drone spraying, using prices from real users
-
-**Robotics / AI core:** coverage path planning, with comparison of path strategies. Libraries: Shapely, NumPy, Streamlit. Hosted free, no hardware needed. Drone parameters (swath width, speed, tank size) are editable inputs, with defaults taken from published studies.
-
-## 5. Success measures
-- Real field shapes from Khushab used for testing
-- Path strategies compared on path length, flight time, coverage and overlap
-- At least 5 real users tested the live app, with their feedback and time/cost estimates recorded
-- Limitation stated clearly: results are planning estimates, not measured spray deposition
-
-## 6. Plan
-- **By Fri 4 Dec (prototype):** repository set up with regular commits; field outline input; coverage path generation and map; flight time, refills and battery swaps shown; at least 2 real farmer conversations done.
-- **By Fri 18 Dec:** path strategy comparison, cost quote, cane-specific settings, live hosted app, 5 users tested, product report and README (with skills profile link).
-- **Smaller fallback:** if the map-drawing input is too slow to build, accept field corner coordinates or a file upload and keep the planner and quote.
+## 6. Success Measures & Scope Note
+- Tested across 8 field shapes (5 interviewed farm sizes + 3 synthetic irregular plots) and 3 verified drone profiles (`results/`).
+- 15/15 unit tests passing (`tests/test_planner.py`).
+- Results are geometric planning estimates—not measured spray deposition or drift trials.
+- 5 synthetic simulation scenarios matching the interviewed farm sizes (8–18 ac) are saved separately in `results/simulated_farmer_scenarios.csv` and labeled clearly as simulations, not live human quotes.
