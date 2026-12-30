@@ -3,7 +3,7 @@
 Hardware-free **Python + Streamlit** web app for **sugarcane drone coverage path planning**, **spray/battery logistics**, and **manual-vs-drone PKR job quoting**—built for sugarcane farmers and spray operators in **Khushab district, Punjab, Pakistan**.
 
 - **GitHub Repository:** https://github.com/EngrNaeemAzhar/Python-Capstone-Project
-- **Live App (Streamlit Community Cloud):** *(Paste deployed URL after Step 5 upload)*
+- **Live App (Streamlit Community Cloud):** https://python-capstone-project-vcawazkeyystuclyappttxa.streamlit.app/
 - **Python Skills Profile:** *(Paste HackerRank / Kaggle / Exercism certificate URL here)*
 
 ## Key Features
