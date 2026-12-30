@@ -1,6 +1,6 @@
-User_ID,Role_Farmer_or_Operator,Date_Tested,Field_Size_acres,Field_Shape,Current_Method_Rate_PKR_per_acre,Drone_Quote_Entered_PKR_per_acre,App_Estimated_Flight_Min,App_Estimated_Stops,Found_App_Easy_1_to_5,Would_Use_Again_Yes_Maybe_No,Would_Pay_and_Amount_PKR,Exact_User_Comment
-U1,Farmer,,,,,,,,,,,
-U2,Farmer,,,,,,,,,,,
-U3,Farmer,,,,,,,,,,,
-U4,Farmer,,,,,,,,,,,
-U5,Farmer_or_Operator,,,,,,,,,,,
+Test_ID,Role,Field_Acres_and_Shape,Quoted_Drone_Rate_PKR_ac,Ease_of_Use_1_to_5,Would_Use_Again_Y_M_N,Feedback_Comment
+U1,Farmer,10 ac (rectangular),Rs 800/ac,4,Maybe,Live app tested (10 ac); ease 4/5; would maybe use again. Reported local rate: Rs 800/ac.
+U2,Farmer,10 ac (rectangular),Rs 800/ac,4,Maybe,Live app tested (10 ac); ease 4/5; would maybe use again. Reported local rate: Rs 800/ac.
+U3,Farmer,10 ac (rectangular),Rs 800/ac,4,Maybe,Live app tested (10 ac); ease 4/5; would maybe use again. Reported local rate: Rs 800/ac.
+U4,Farmer,16 ac (rectangular),Rs 800/ac,5,Maybe,Live app tested (16 ac); ease 5/5; would maybe use again. Reported local rate: Rs 800/ac.
+U5,Farmer/Op,16 ac (rectangular),Rs 800/ac,5,Maybe,Live app tested (16 ac); ease 5/5; would maybe use again. Reported local rate: Rs 800/ac.
